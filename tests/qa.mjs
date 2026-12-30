@@ -5,7 +5,7 @@
 // contact form and pricing calculators/lead forms (endpoint mocked — nothing is sent).
 import { chromium, webkit, devices } from "playwright";
 import { spawn } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -206,9 +206,11 @@ console.log("\n[pricing calculator]");
   check("calc: AML defaults to Essentials", (await text("#pc-aml-m")) === "€199" && (await text("#pc-aml-y")) === "€2,388");
   await page.click('[data-seg="aml-plan"] button:has-text("Professional")');
   check("calc: AML Professional = €399 / €4,788", (await text("#pc-aml-m")) === "€399" && (await text("#pc-aml-y")) === "€4,788");
-  await page.click('[data-seg="aml-plan"] button:has-text("Groups")');
-  check("calc: AML Groups shows quote instead of price", (await page.locator("[data-quote]").isVisible()) && (await page.locator("#pc-aml-m").isHidden()));
+  check("calc: AML Professional description", (await text("#pc-aml-desc")).startsWith("Everything in Essentials, plus AI document reading"));
+  await page.click('[data-seg="aml-plan"] button:has-text("Enterprise")');
+  check("calc: AML Enterprise shows quote instead of price", (await page.locator("[data-quote]").isVisible()) && (await page.locator("#pc-aml-m").isHidden()));
   await page.click('[data-seg="aml-plan"] button:has-text("Essentials")');
+  check("calc: AML Essentials description comes back unchanged", (await text("#pc-aml-desc")) === "The full workflow, with automatic requests, reminders and screening. Your team reads the documents.");
   await page.locator("#pc-clients").fill("100");
   await page.waitForFunction(() => document.querySelector("#pc-clients-out").textContent === "100", null, { timeout: 2000 }).catch(() => {});
   check("calc: time saved follows sliders (100 × 15h × 80%)", (await text("#pc-t-h")) === "1,200" && (await text("#pc-t-d")) === "160" && (await text("#pc-t-c")) === "12 hrs");
@@ -223,6 +225,20 @@ console.log("\n[pricing calculator]");
   await lead.locator(".lead-box__done").waitFor({ state: "visible" });
   check("lead: posts estimate summary", /access_key/.test(posted) && /qa@example.com/.test(posted) && /Product: finperiti AML/.test(posted) && /Estimated hours saved yearly: 1,200/.test(posted));
   await page.screenshot({ path: join(shots, "pricing-calculator-1280.png") });
+
+  // One estimate per plan: each must arrive with its own plan name and price
+  for (const [plan, priceLine] of [["Professional", "Price per legal entity: €399 a month, €4,788 a year"], ["Enterprise", "Price: custom quote requested"]]) {
+    posted = null;
+    await page.goto("about:blank");
+    await page.goto(base + "/aml#calculator");
+    await page.click(`[data-seg="aml-plan"] button:has-text("${plan}")`);
+    await lead.locator(".lead-box__open").click();
+    await lead.locator('input[name="email"]').fill("qa@example.com");
+    await lead.locator('input[name="firm"]').fill("QA Firm");
+    await lead.locator('button[type="submit"]').click();
+    await lead.locator(".lead-box__done").waitFor({ state: "visible" });
+    check(`lead: ${plan} estimate names the plan and price`, (posted || "").includes(`Plan: ${plan}`) && posted.includes(priceLine));
+  }
 
   await page.goto(base + "/iq#calculator");
   check("calc: /iq shows only the IQ panel", (await page.locator("[data-calc]").count()) === 1 && (await page.locator('[data-calc="iq"]').count()) === 1);
@@ -240,6 +256,34 @@ console.log("\n[pricing calculator]");
   await iqLead.locator('input[name="firm"]').press("Enter");
   await iqLead.locator(".lead-box__done").waitFor({ state: "visible" });
   check("lead: IQ estimate names the full plan", (posted || "").includes("Plan: Integrity + Comparison")); // multipart body: plain text
+  await ctx.close();
+}
+
+// ---------- AML copy: plans, hosting and launch state (site.config.json → amlLaunched) ----------
+console.log("\n[aml content]");
+{
+  const { amlLaunched, tryUrl } = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
+  const ctx = await browser.newContext({ viewport: viewports.mobile, reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  const banned = [/\bhosted\b/i, /we host it/i, /split.cloud/i, /\bGroups\b/, /\bat cost\b/i, /no new logins/i, /sign(ed)? in with/i];
+  for (const path of ["/", "/aml"]) {
+    await page.goto(base + path);
+    const copy = await page.evaluate(() => document.querySelector("main").textContent + [...document.querySelectorAll('main a[href^="mailto:"]')].map((a) => decodeURIComponent(a.href)).join(" "));
+    const found = banned.filter((re) => re.test(copy)).map(String);
+    check(`${path}: no old hosting, plan or price wording`, found.length === 0, found.join(", "));
+    check(`${path}: three plans`, (await page.locator(".plan-card .price-card__name").allInnerTexts()).join() === "Essentials,Professional,Enterprise");
+  }
+  const lefts = await page.$$eval("#how .feature-card", (els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  check("/aml: eight how-it-works cards in one column on phones", lefts.length === 8 && new Set(lefts).size === 1, lefts.join(","));
+  const graph = await page.$$eval('script[type="application/ld+json"]', (els) => els.flatMap((el) => JSON.parse(el.textContent)["@graph"]));
+  const visible = await page.locator(".faq__item summary").allInnerTexts();
+  const structured = graph.find((n) => n["@type"] === "FAQPage").mainEntity.map((q) => q.name);
+  check("/aml: fourteen questions, same in structured data", visible.length === 14 && visible.join() === structured.join(), String(visible.length));
+  const stock = graph.find((n) => n["@type"] === "SoftwareApplication").offers.map((o) => o.availability.split("/").pop());
+  check(`/aml: offers are ${amlLaunched ? "InStock" : "PreOrder"}`, stock.every((s) => s === (amlLaunched ? "InStock" : "PreOrder")), stock.join());
+  const tryLinks = await page.locator(`a[href="${tryUrl}"]`).count();
+  const note = await page.locator(".page-hero .launch-note").innerText();
+  check(`/aml: launch line and try buttons match amlLaunched = ${amlLaunched}`, tryLinks === (amlLaunched ? 2 : 0) && (amlLaunched ? /^live now/i : /^launching january 2027/i).test(note.trim()), `${tryLinks} try links, "${note.trim()}"`);
   await ctx.close();
 }
 

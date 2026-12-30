@@ -7,7 +7,12 @@
           <p class="section-lead section-lead--on-dark">{{ctaLead}}</p>
         </div>
         <div class="final-cta__actions" data-reveal>
+{{#if ctaTry}}
+          <a class="btn btn--primary btn--lg" href="{{tryUrl}}">Try it on sample files</a>
+          <a class="btn btn--ghost-light btn--lg" href="/contact">Book a demo</a>
+{{else}}
           <a class="btn btn--primary btn--lg" href="/contact">{{ctaButton}}</a>
+{{/if}}
         </div>
       </div>
     </section>

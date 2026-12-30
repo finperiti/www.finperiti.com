@@ -7,7 +7,8 @@
   "description": "AML, KYC and KYB onboarding for accountants, legal advisers and other small regulated firms. Works with Microsoft 365. From €{{priceAmlEssentials}} per entity a month.",
   "jsonld": "aml",
   "ctaTitle": "Onboarding you can defend.",
-  "ctaLead": "See finperiti AML with your own onboarding process, using the Microsoft 365 you already have."
+  "ctaLead": "{{#if amlLaunched}}Try the whole flow on sample files, or book a demo and we&rsquo;ll walk through it with your own onboarding process.{{else}}See finperiti AML with your own onboarding process, using the Microsoft 365 you already have.{{/if}}",
+  "ctaTry": "{{#if amlLaunched}}yes{{/if}}"
 }
 -->
 {{> head}}
@@ -23,12 +24,17 @@
             <span class="tag tag--solid">finperiti AML</span>
             <span class="tag tag--outline">AML &middot; KYC &middot; KYB</span>
           </div>
-          <h1 class="page-hero__title" id="aml-title" data-reveal>AML onboarding for <span class="text-gradient">small regulated firms</span></h1>
-          <p class="page-hero__lead" data-reveal>Client onboarding, due diligence, screening and monitoring in one flow, signed in with the Microsoft 365 your firm already uses. Every check, decision and document is logged, so you can show a supervisor exactly what you did and why.</p>
-          <p class="launch-note" data-reveal><span class="launch-note__dot" aria-hidden="true"></span>Launching January 2027 &middot; from &euro;{{priceAmlEssentials}} per month</p>
+          <h1 class="page-hero__title" id="aml-title" data-reveal>Check every client. <span class="text-gradient">Prove every decision.</span></h1>
+          <p class="page-hero__lead" data-reveal>finperiti AML asks your clients for what you need, reminds them until it arrives, runs the checks and drafts the risk rating. You make the decision, and every step is logged with its reason. Your client files stay in your own Microsoft 365.</p>
+          <p class="launch-note" data-reveal><span class="launch-note__dot" aria-hidden="true"></span>{{#if amlLaunched}}Live now{{else}}Launching January 2027{{/if}} &middot; from &euro;{{priceAmlEssentials}} per entity a month</p>
           <div class="hero__ctas" data-reveal>
+{{#if amlLaunched}}
+            <a class="btn btn--primary btn--lg" href="{{tryUrl}}">Try it on sample files</a>
+            <a class="btn btn--ghost-light btn--lg" href="/contact">Book a demo</a>
+{{else}}
             <a class="btn btn--primary btn--lg" href="/contact">Book a demo</a>
             <a class="btn btn--ghost-light btn--lg" href="/aml#plans">See AML pricing</a>
+{{/if}}
           </div>
         </div>
 
@@ -40,13 +46,13 @@
           <ul class="check-panel__rows">
             <li class="check-row check-row--ok">
               <span class="check-row__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-              <span class="check-row__text"><strong>Identity of directors</strong><small>Documents checked, liveness confirmed</small></span>
-              <span class="badge badge--ok">Verified</span>
+              <span class="check-row__text"><strong>Documents</strong><small>Expired passport sent back, new one received</small></span>
+              <span class="badge badge--ok">Complete</span>
             </li>
             <li class="check-row check-row--ok">
               <span class="check-row__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-              <span class="check-row__text"><strong>Company and beneficial owners</strong><small>Checked against the company registry</small></span>
-              <span class="badge badge--ok">Confirmed</span>
+              <span class="check-row__text"><strong>Identity and ownership</strong><small>Liveness confirmed, owners checked at the registry</small></span>
+              <span class="badge badge--ok">Verified</span>
             </li>
             <li class="check-row check-row--ok">
               <span class="check-row__icon" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
@@ -97,14 +103,14 @@
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-chart"/></svg></span>
               <h3 class="feature-card__title">Wealth managers</h3>
             </div>
-            <p>Keep client files, risk ratings and reviews current, with renewals chased for you.</p>
+            <p>Keep client files, risk ratings and reviews current, with reminders before anything expires.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-violet); --accent-bg:var(--fp-violet-bg)">
             <div class="feature-card__head">
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-building"/></svg></span>
-              <h3 class="feature-card__title">Other in scope firms</h3>
+              <h3 class="feature-card__title">Other in-scope firms</h3>
             </div>
-            <p>Estate agents, company service providers and others with AML duties and small teams.</p>
+            <p>Estate agents, company service providers, dealers in high-value goods and others with AML duties and small teams.</p>
           </article>
         </div>
       </div>
@@ -138,7 +144,7 @@
           <div class="scope-teaser__copy">
             <p class="deadline-pill"><svg aria-hidden="true"><use href="#i-alert"/></svg>From 10 July 2027</p>
             <h2 class="section-title" id="in-scope-title">Is your business in scope of the new AML rules?</h2>
-            <p class="section-lead">The EU AML Regulation brings new types of business into scope, from jewellers and luxury car dealers to crowdfunding platforms and football clubs. Choose your industry and where you&rsquo;re based to see what it means for you and what to do next.</p>
+            <p class="section-lead">The EU AML Regulation brings new types of business into scope, from jewellers and luxury car dealers to crowdfunding platforms and investment migration agents. Choose your industry and where you&rsquo;re based to see what it means for you and what to do next.</p>
           </div>
           <form class="scope-picker scope-picker--dark" action="/eu-aml-2027" method="get" data-scope-picker>
             <div class="scope-picker__field">
@@ -203,7 +209,7 @@
       <div class="container">
         <header class="section-head section-head--center" data-reveal>
           <p class="eyebrow">What it does</p>
-          <h2 class="section-title" id="features-title">The whole onboarding process, in one place</h2>
+          <h2 class="section-title" id="features-title">Everything a client file needs, in one place</h2>
         </header>
         <div class="card-grid card-grid--3">
           <article class="feature-card" data-reveal style="--accent:var(--fp-dot-2); --accent-bg:#e1f5f2">
@@ -211,7 +217,7 @@
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
               <h3 class="feature-card__title">Client onboarding and CDD</h3>
             </div>
-            <p>Guided intake and secure document submission, with AI generated risk ratings ready for your review.</p>
+            <p>One file for each client, from first request to approval and every review after it, with documents collected securely.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:#0b8fa3; --accent-bg:#def4f6">
             <div class="feature-card__head">
@@ -225,21 +231,21 @@
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
               <h3 class="feature-card__title">Sanctions, PEP and adverse media</h3>
             </div>
-            <p>Screening built in, charged at cost, with list changes tracked over time.</p>
+            <p>Clients and beneficial owners are screened, then screened again automatically as lists change. Charged per check, at near cost.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-petrol); --accent-bg:var(--fp-tint)">
             <div class="feature-card__head">
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
-              <h3 class="feature-card__title">Templates that cover the rules</h3>
+              <h3 class="feature-card__title">A rulebook kept current</h3>
             </div>
-            <p>A template builder covering every legal requirement, with version history so you always know which requirements applied at any given time.</p>
+            <p>Our experts maintain the requirements for each country, sector and client type. Version history shows which ones applied at the time.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-warn); --accent-bg:var(--fp-warn-bg)">
             <div class="feature-card__head">
-              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
-              <h3 class="feature-card__title">Reminders and renewals</h3>
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-risk"/></svg></span>
+              <h3 class="feature-card__title">Risk ratings you can explain</h3>
             </div>
-            <p>Expiring IDs and due reviews are chased automatically, so files stay current.</p>
+            <p>Six factors, rated on your own methodology, give a low, medium or high result. A serious finding is never averaged away.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-violet); --accent-bg:var(--fp-violet-bg)">
             <div class="feature-card__head">
@@ -256,46 +262,72 @@
     </section>
 
     <!-- How it works -->
-    <section class="section how" id="how" aria-labelledby="how-title">
-      <div class="container how__grid">
-        <div class="how__intro" data-reveal>
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="container">
+        <header class="section-head section-head--center" data-reveal>
           <p class="eyebrow">How it works</p>
-          <h2 class="section-title" id="how-title">From application to approval in four steps</h2>
+          <h2 class="section-title" id="how-title">It doesn&rsquo;t just record the work. It does it.</h2>
+          <p class="section-lead">A check takes seconds. The hours go on everything around it: asking, chasing, reading, sending back and filing. finperiti AML takes that work on, and your team makes the decisions.</p>
+        </header>
+        <div class="card-grid card-grid--4">
+          <article class="feature-card" data-reveal style="--accent:var(--fp-petrol); --accent-bg:var(--fp-tint)">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-send"/></svg></span>
+              <h3 class="feature-card__title">Asks</h3>
+            </div>
+            <p>The rulebook sets the list for each client by country, sector and type, and the request goes out automatically.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:var(--fp-warn); --accent-bg:var(--fp-warn-bg)">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-clock"/></svg></span>
+              <h3 class="feature-card__title">Chases</h3>
+            </div>
+            <p>Reminders go out to the client until the documents arrive.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:#0b8fa3; --accent-bg:#def4f6">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-doc"/></svg></span>
+              <h3 class="feature-card__title">Reads</h3>
+            </div>
+            <p>On Professional and Enterprise, documents and forms are read for you. On every plan, company details come from the registers.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:#c94f58; --accent-bg:#fdeaeb">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-refresh"/></svg></span>
+              <h3 class="feature-card__title">Sends back</h3>
+            </div>
+            <p>On Professional and Enterprise, a wrong or out-of-date document goes back to the client automatically, with the reason.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:var(--fp-dot-2); --accent-bg:#e1f5f2">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-scale"/></svg></span>
+              <h3 class="feature-card__title">Drafts the rating</h3>
+            </div>
+            <p>You get a drafted risk rating on your own criteria. Your analyst confirms or changes it, unless your rules approve clean low-risk cases automatically.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:var(--fp-violet); --accent-bg:var(--fp-violet-bg)">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-users"/></svg></span>
+              <h3 class="feature-card__title">Assigns the work</h3>
+            </div>
+            <p>Work goes to the right staff level, with a dashboard for each role and alerts on files that are ageing.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:var(--fp-warn); --accent-bg:var(--fp-warn-bg)">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
+              <h3 class="feature-card__title">Renews</h3>
+            </div>
+            <p>Expiring documents and reviews falling due start the process again.</p>
+          </article>
+          <article class="feature-card" data-reveal style="--accent:var(--fp-petrol); --accent-bg:var(--fp-tint)">
+            <div class="feature-card__head">
+              <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-file-check"/></svg></span>
+              <h3 class="feature-card__title">Proves it</h3>
+            </div>
+            <p>When an inspector asks, you run a report, laid out the way you choose.</p>
+          </article>
         </div>
-        <ol class="timeline" data-timeline>
-          <li class="timeline__step" data-reveal>
-            <span class="timeline__num" aria-hidden="true">01</span>
-            <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-file-check"/></svg></span>
-            <div>
-              <h3 class="timeline__title"><span class="sr-only">Step 1: </span>Capture client information</h3>
-              <p>Collect what you need through guided onboarding and secure document submission.</p>
-            </div>
-          </li>
-          <li class="timeline__step" data-reveal>
-            <span class="timeline__num" aria-hidden="true">02</span>
-            <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
-            <div>
-              <h3 class="timeline__title"><span class="sr-only">Step 2: </span>Run compliance checks</h3>
-              <p>KYC, KYB, sanctions, PEP and adverse-media screening, manually or automated depending on your plan.</p>
-            </div>
-          </li>
-          <li class="timeline__step" data-reveal>
-            <span class="timeline__num" aria-hidden="true">03</span>
-            <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-user"/></svg></span>
-            <div>
-              <h3 class="timeline__title"><span class="sr-only">Step 3: </span>Review risk and decide</h3>
-              <p>AI-assisted insights inform the case. An analyst confirms or overrides and is accountable for the outcome.</p>
-            </div>
-          </li>
-          <li class="timeline__step" data-reveal>
-            <span class="timeline__num" aria-hidden="true">04</span>
-            <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-refresh"/></svg></span>
-            <div>
-              <h3 class="timeline__title"><span class="sr-only">Step 4: </span>Keep monitoring</h3>
-              <p>Track list changes over time, with every review action recorded in the audit trail.</p>
-            </div>
-          </li>
-        </ol>
+        <p class="section-lead section-note" data-reveal>On Essentials, your team reads each document and sends back anything wrong. Everything else here is on every plan.</p>
       </div>
     </section>
 
@@ -305,17 +337,21 @@
         <div class="security">
           <div class="security__copy" data-reveal>
             <p class="eyebrow eyebrow--on-dark">Works with Microsoft 365</p>
-            <h2 class="section-title section-title--on-dark" id="m365-title">No new logins, and your data where you want it</h2>
-            <p class="section-lead section-lead--on-dark">Your team signs in with the Microsoft 365 accounts they already have, so there is nothing new to set up or remember, and no IT project to start.</p>
+            <h2 class="section-title section-title--on-dark" id="m365-title">Your client files stay in your own Microsoft 365</h2>
+            <p class="section-lead section-lead--on-dark">Every client file, document and report is saved in a SharePoint site you choose, on every plan, unless you add Binarii Labs security. finperiti keeps no copy of them.</p>
           </div>
           <ul class="security__items security__items--stack">
             <li data-reveal>
-              <span class="security__icon" aria-hidden="true"><svg><use href="#i-cloud"/></svg></span>
-              <div><h3>Essentials</h3><p>Hosted and managed by finperiti. Up and running in minutes.</p></div>
+              <span class="security__icon" aria-hidden="true"><svg><use href="#i-ms"/></svg></span>
+              <div><h3>Nothing to install</h3><p>It runs with the Microsoft 365 you already have, and you can set it up yourself the same day. Every plan needs Microsoft 365 with an administrator.</p></div>
+            </li>
+            <li data-reveal>
+              <span class="security__icon" aria-hidden="true"><svg><use href="#i-key"/></svg></span>
+              <div><h3>Access you control</h3><p>Staff access by role on every plan. Enterprise adds single sign-on with your own company login.</p></div>
             </li>
             <li data-reveal>
               <span class="security__icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>
-              <div><h3>Professional</h3><p>Your document vault sits in your firm&rsquo;s own Microsoft 365 tenant, with Binarii Labs split-cloud storage so no single provider holds a whole file.</p></div>
+              <div><h3>Binarii Labs security</h3><p>An optional extra on Professional and Enterprise. It encrypts each file, splits it and spreads the parts across storage you own and control. <a class="text-link" href="/contact">Talk to us</a>.</p></div>
             </li>
           </ul>
         </div>
@@ -328,27 +364,12 @@
         <header class="section-head section-head--center" data-reveal>
           <p class="eyebrow">Pricing</p>
           <h2 class="section-title" id="plans-title">Priced per legal entity, per month</h2>
-          <p class="section-lead">No set-up fee. Unlimited clients and users. Screening at cost. Prices exclude VAT.</p>
+          <p class="section-lead">No set-up fee, no per-user fees, and unlimited clients and users on every plan. Checks are charged per check, at near cost, with no bundles or minimums. AI document reading, on Professional and Enterprise, is charged as you use it. Prices exclude VAT.</p>
         </header>
-        <div class="price-grid price-grid--ordered">
-          <article class="price-card plan-card" data-reveal aria-labelledby="aml-essentials">
-            <h3 class="price-card__name" id="aml-essentials">Essentials</h3>
-            <p class="price-card__tag">We host it</p>
-            <p class="price-card__price"><span class="amount">&euro;{{priceAmlEssentials}}</span><span class="per">per entity per month</span></p>
-            <p class="price-card__desc">The full finperiti AML platform, hosted and managed by us. No IT team required.</p>
-          </article>
-          <article class="price-card price-card--featured plan-card" data-reveal aria-labelledby="aml-professional">
-            <h3 class="price-card__name" id="aml-professional">Professional</h3>
-            <p class="price-card__tag">Your vault, your tenant</p>
-            <p class="price-card__price"><span class="amount">&euro;{{priceAmlProfessional}}</span><span class="per">per entity per month</span></p>
-            <p class="price-card__desc">Everything in Essentials, with your document vault in your own Microsoft 365 tenant and Binarii Labs split-cloud storage.</p>
-          </article>
-          <article class="price-card price-card--enterprise plan-card" data-reveal aria-labelledby="aml-groups">
-            <h3 class="price-card__name" id="aml-groups">Groups</h3>
-            <p class="price-card__tag">Multi-entity groups and larger firms</p>
-            <p class="price-card__price"><span class="amount amount--text">Custom</span></p>
-            <p class="price-card__desc">One relationship for every legal entity in your group, priced to fit your structure and volumes.</p>
-          </article>
+{{> aml-plans}}
+        <div class="section-lead section-note" data-reveal>
+          <p><strong>On every plan, your client files stay in your own Microsoft 365.</strong></p>
+{{> binarii-note}}
         </div>
       </div>
     </section>
@@ -359,7 +380,7 @@
         <header class="section-head section-head--center" data-reveal>
           <p class="eyebrow">Pricing calculator</p>
           <h2 class="section-title" id="calc-title">Estimate your cost</h2>
-          <p class="section-lead">Pick a plan and tell us your size. Prices exclude VAT; screening is charged at cost.</p>
+          <p class="section-lead">Pick a plan and tell us your size. Prices exclude VAT. Checks are charged per check, at near cost. AI document reading, on Professional and Enterprise, is charged as you use it.</p>
         </header>
 
         <div class="calc-grid" data-calculator data-automation="{{calcAutomationShare}}" data-staff-day="{{calcStaffDayHours}}">
@@ -374,19 +395,19 @@
               <div class="seg" role="group" aria-labelledby="calc-aml-plan" data-seg="aml-plan">
                 <button type="button" data-value="{{priceAmlEssentialsValue}}" aria-pressed="true">Essentials</button>
                 <button type="button" data-value="{{priceAmlProfessionalValue}}" aria-pressed="false">Professional</button>
-                <button type="button" data-value="0" aria-pressed="false">Groups</button>
+                <button type="button" data-value="0" aria-pressed="false">Enterprise</button>
               </div>
             </div>
-            <p class="calc-panel__desc" id="pc-aml-desc" data-priced>The full finperiti AML platform, hosted and managed by us. Up and running in minutes, no IT team required.</p>
+            <p class="calc-panel__desc" id="pc-aml-desc" data-priced>The full workflow, with automatic requests, reminders and screening. Your team reads the documents.</p>
             <div class="calc-result" data-priced aria-live="polite">
               <div><span class="calc-result__label">Monthly, per entity</span><span class="calc-result__value" id="pc-aml-m">&euro;{{priceAmlEssentials}}</span></div>
               <div><span class="calc-result__label">Annual, per entity</span><span class="calc-result__value" id="pc-aml-y">&euro;{{priceAmlEssentialsYear}}</span></div>
             </div>
-            <p class="calc-panel__foot" data-priced>No set-up fee &middot; unlimited clients &amp; users</p>
+            <p class="calc-panel__foot" data-priced>No set-up fee &middot; no per-user fees &middot; unlimited clients and users</p>
             <div class="calc-quote" data-quote hidden>
               <h3 class="calc-quote__title">Running more than one entity?</h3>
-              <p>Groups are priced to fit your structure and volumes, with one relationship for every legal entity. Tell us about your group and we&rsquo;ll come back with a quote.</p>
-              <a class="btn btn--primary" href="mailto:team@finperiti.com?subject=finperiti%20AML%20Groups%20%E2%80%94%20quote%20request&amp;body=Hi%20finperiti%20team%2C%0A%0AWe%27d%20like%20a%20quote%20for%20finperiti%20AML%20Groups.%0A%0AFirm%20name%3A%20%0ANumber%20of%20legal%20entities%3A%20%0ACountries%3A%20%0A%0AThanks%2C">Get a quote now</a>
+              <p>Enterprise is priced to fit your structure and volumes, with one group view for every legal entity. Tell us about your firm and we&rsquo;ll come back with a quote.</p>
+              <a class="btn btn--primary" href="mailto:team@finperiti.com?subject=finperiti%20AML%20Enterprise%20quote%20request&amp;body=Hi%20finperiti%20team%2C%0A%0AWe%27d%20like%20a%20quote%20for%20finperiti%20AML%20Enterprise.%0A%0AFirm%20name%3A%20%0ANumber%20of%20legal%20entities%3A%20%0ACountries%3A%20%0A%0AThanks%2C">Get a quote now</a>
               <p class="calc-quote__mail">or email <a href="mailto:team@finperiti.com">team@finperiti.com</a></p>
             </div>
 
@@ -394,7 +415,7 @@
               <div class="calc-time__intro">
                 <span class="tag tag--soft">Time saved</span>
                 <h3 class="calc-time__title">How many hours could finperiti AML give back?</h3>
-                <p>Manual client onboarding typically takes around two staff days per client. finperiti automates up to {{calcAutomationPct}} of that work. Adjust the figures to match your firm.</p>
+                <p>Manual client onboarding typically takes around two staff days per client. This estimate assumes finperiti AML Professional saves up to {{calcAutomationPct}} of that time. Adjust the figures to match your firm.</p>
               </div>
               <div class="calc-field">
                 <label class="calc-field__label" for="pc-clients">New clients onboarded per year <output id="pc-clients-out" for="pc-clients">{{calcClients}}</output></label>
@@ -464,36 +485,56 @@
             <div class="faq__body"><p>It replaces the email, spreadsheets and shared folders many firms use to take on new clients. It collects client information and documents, runs identity, company, sanctions, PEP and adverse-media checks, records a risk rating and decision, and keeps an audit trail you can show a supervisor.</p></div>
           </details>
           <details class="faq__item">
+            <summary>How much of the work does finperiti AML do for us?</summary>
+            <div class="faq__body"><p>On every plan, it requests the documents, reminds the client until they arrive, runs the screening and drafts the risk rating. On Professional and Enterprise, it also reads the documents and sends back anything wrong or out of date. Your team reviews the exceptions and makes the decisions.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>What happens if a client sends the wrong document?</summary>
+            <div class="faq__body"><p>On Professional and Enterprise, a wrong or out-of-date document goes back to the client automatically, with the reason. If the system is unsure about a document, a person in your firm reviews it. On Essentials, your team reads each document and sends back anything wrong. On every plan, reminders continue until the right document arrives.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Can managers see who is working on what?</summary>
+            <div class="faq__body"><p>Yes, on every plan. Work is assigned by staff level. Each role has its own dashboard, and alerts show which files are ageing, so the owner or compliance officer doesn&rsquo;t have to ask around.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>Who keeps the rules up to date?</summary>
+            <div class="faq__body"><p>We do. Our compliance experts maintain the requirements for each country, sector and client type, so you don&rsquo;t have to rebuild anything when a rule changes. Version history shows which requirements applied at the time. Your firm stays responsible for its own compliance.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>What is the difference between Essentials and Professional?</summary>
+            <div class="faq__body"><p>Essentials has the full workflow: automatic requests and reminders, automated screening, dashboards and alerts. Your team reads the documents. Professional adds AI that reads documents and sends back the wrong ones, built-in e-signature, and white label, so clients see your name, logo and colours. It also adds priority support, new features as we release them, and the option of Binarii Labs security. Both have unlimited clients and users, and keep your client files in your own Microsoft 365.</p></div>
+          </details>
+          <details class="faq__item">
             <summary>Do accountants and other small firms need AML checks?</summary>
-            <div class="faq__body"><p>Yes. Accountants, car dealerships, tax advisers, legal professionals, estate agents and company service providers all have anti-money laundering duties. In the UK the Money Laundering Regulations 2017 already require a documented, risk-based approach to client due diligence, and from July 2027 the EU AML Regulation (2024/1624) applies directly across the EU.</p></div>
+            <div class="faq__body"><p>Yes. Accountants, tax advisers, legal professionals, estate agents and company service providers all have anti-money laundering duties. In the UK, the Money Laundering Regulations 2017 already require a documented, risk-based approach to client due diligence. From 10 July 2027 the EU AML Regulation (2024/1624) applies directly across the EU.</p></div>
           </details>
           <details class="faq__item">
             <summary>What changes under the EU AML rules in July 2027?</summary>
-            <div class="faq__body"><p>The EU AML Regulation (2024/1624) applies directly in every member state from July 2027, replacing much of the national variation. The new EU Anti-Money Laundering Authority (AMLA) coordinates national supervisors. Under the accompanying directive, maximum fines for non-financial firms such as accountants, tax advisers and estate agents must be at least &euro;1M.</p></div>
+            <div class="faq__body"><p>The EU AML Regulation (2024/1624) applies directly in every member state from 10 July 2027, replacing much of the national variation. The new EU Anti-Money Laundering Authority (AMLA) coordinates national supervisors. Under the accompanying directive, maximum fines for non-financial firms such as accountants, tax advisers and estate agents must be at least &euro;1M.</p></div>
           </details>
           <details class="faq__item">
             <summary>Does finperiti AML work with Microsoft 365?</summary>
-            <div class="faq__body"><p>Yes. Your team signs in with the Microsoft 365 accounts they already use, with no new logins and no IT project. On the Professional plan, your document vault sits in your firm&rsquo;s own Microsoft 365 tenant.</p></div>
+            <div class="faq__body"><p>Yes. finperiti AML runs with the Microsoft 365 your firm already uses, so there is nothing to install and no IT project. Every client file is saved in a SharePoint site you choose, on every plan, unless you add Binarii Labs security. You need Microsoft 365 with an administrator.</p></div>
           </details>
           <details class="faq__item">
             <summary>What checks does finperiti AML run?</summary>
-            <div class="faq__body"><p>KYC on individuals, KYB on companies and their beneficial owners, identity verification with liveness checks, and sanctions, PEP and adverse-media screening. Depending on your plan, checks run manually or automatically, and list changes are tracked over time.</p></div>
+            <div class="faq__body"><p>KYC on individuals, KYB on companies and their beneficial owners, identity verification with liveness checks, and sanctions, PEP and adverse-media screening. Screening is automated on every plan, and clients are screened again as lists change.</p></div>
           </details>
           <details class="faq__item">
             <summary>Does the AI make the compliance decision?</summary>
-            <div class="faq__body"><p>No. AI drafts a risk rating and flags issues, but its scores are advisory. An analyst in your firm confirms or overrides each one, and that decision is recorded in the audit trail.</p></div>
+            <div class="faq__body"><p>No. AI drafts a risk score and flags issues, but its scores are advisory. An analyst in your firm confirms or overrides each one, with the reason recorded, unless you choose rules that approve clean low-risk cases automatically. Your firm stays accountable for every decision.</p></div>
           </details>
           <details class="faq__item">
-            <summary>Where is my data stored?</summary>
-            <div class="faq__body"><p>On Essentials, the platform and your documents are hosted and managed by finperiti. On Professional, your document vault sits in your firm&rsquo;s own Microsoft 365 tenant, with Binarii Labs split-cloud storage so no single provider holds a whole file.</p></div>
+            <summary>Where are my client files stored?</summary>
+            <div class="faq__body"><p>In your own Microsoft 365, on every plan. finperiti saves every client file, document and report in a SharePoint site you choose, and keeps no copy of them. If you add Binarii Labs security, an optional extra on Professional and Enterprise, each file is encrypted, split and spread across storage you own and control. Neither finperiti nor Binarii Labs keeps a copy.</p></div>
           </details>
           <details class="faq__item">
             <summary>Can we move from our current system?</summary>
-            <div class="faq__body"><p>Yes. Migration from your existing system is included, so your client history is imported rather than re-keyed.</p></div>
+            <div class="faq__body"><p>Yes. Migration from your existing system or spreadsheets is included, so your client history comes with you and isn&rsquo;t re-keyed.</p></div>
           </details>
           <details class="faq__item">
             <summary>How much does finperiti AML cost?</summary>
-            <div class="faq__body"><p>finperiti AML is priced per legal entity, per month: Essentials &euro;{{priceAmlEssentials}}, Professional &euro;{{priceAmlProfessional}}, and custom pricing for Groups. There is no set-up fee, clients and users are unlimited, and screening is charged at cost. Prices exclude VAT. finperiti AML launches in January 2027.</p></div>
+            <div class="faq__body"><p>finperiti AML is priced per legal entity, per month: Essentials &euro;{{priceAmlEssentials}}, Professional &euro;{{priceAmlProfessional}}, and custom pricing for Enterprise. There is no set-up fee and no per-user fee, and clients and users are unlimited. Checks are charged per check, at near cost, with no bundles or minimums, and AI document reading, on Professional and Enterprise, is charged as you use it. White label and built-in e-signature are included in Professional and Enterprise. Prices exclude VAT.</p></div>
           </details>
         </div>
       </div>

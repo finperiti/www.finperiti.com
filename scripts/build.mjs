@@ -2,14 +2,15 @@
 //   node scripts/build.mjs            → dist/
 // Pages in src/pages/*.html start with a <!--meta {json} --> block. The build:
 //   1. resolves {{> partial}} includes from src/partials (recursively),
-//   2. replaces {{variables}} from site.config.json (incl. prices) + the page's meta block,
+//   2. resolves {{#if flag}}…{{else}}…{{/if}} blocks (e.g. amlLaunched) and replaces {{variables}} from
+//      site.config.json (incl. prices) + the page's meta block,
 //   3. marks the current page in the navigation (aria-current="page"),
 //   4. drops links whose data-expires date has passed,
 //   5. copies src/public/, renders the decorative dot fields as static SVG, bundles + minifies
 //      the CSS into one file, and gives CSS/JS/SVG content-hashed names (safe to cache forever),
 //   6. writes sitemap.xml and header files for Netlify/Cloudflare (_headers) and Azure (staticwebapp.config.json).
 // After a build, scripts/carry-over-assets.mjs can add the live release's hashed files (deploy only).
-// Environment overrides (CI / deploy): SITE_URL, APP_URL, FORM_ENDPOINT, FORM_ACCESS_KEY, ROBOTS.
+// Environment overrides (CI / deploy): SITE_URL, APP_URL, TRY_URL, FORM_ENDPOINT, FORM_ACCESS_KEY, ROBOTS, AML_LAUNCHED (true/false).
 import { readFile, writeFile, mkdir, readdir, rm, cp, rename } from "node:fs/promises";
 import { join, resolve, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -23,10 +24,13 @@ const out = join(root, process.env.OUT_DIR || "dist");
 
 const config = JSON.parse(await readFile(join(root, "site.config.json"), "utf8"));
 const env = {
-  siteUrl: process.env.SITE_URL, appUrl: process.env.APP_URL,
+  siteUrl: process.env.SITE_URL, appUrl: process.env.APP_URL, tryUrl: process.env.TRY_URL,
   formEndpoint: process.env.FORM_ENDPOINT, formAccessKey: process.env.FORM_ACCESS_KEY, robots: process.env.ROBOTS
 };
 for (const [k, v] of Object.entries(env)) if (v) config[k] = v;
+// AML launch switch: hero launch line, try.finperiti.com buttons, closing CTA and "in stock" data on /aml.
+if (process.env.AML_LAUNCHED) config.amlLaunched = process.env.AML_LAUNCHED === "true";
+if (typeof config.amlLaunched !== "boolean") throw new Error("site.config.json: amlLaunched must be true or false");
 config.siteUrl = config.siteUrl.replace(/\/+$/, "");
 config.appUrl = config.appUrl.replace(/\/+$/, "");
 const today = new Date().toISOString().slice(0, 10);
@@ -77,7 +81,8 @@ const orgDescription = "AI-assisted AML and KYC compliance automation for Micros
 const contactPoint = { "@type": "ContactPoint", contactType: "Customer Support", email: "team@finperiti.com" };
 const address = { "@type": "PostalAddress", addressCountry: "IE", addressLocality: "Dublin" };
 const publisher = { "@type": "Organization", name: "Finperiti", url: config.siteUrl };
-const preOrder = "https://schema.org/PreOrder"; // both products launch in January 2027
+const preOrder = "https://schema.org/PreOrder"; // until each product launches
+const inStock = "https://schema.org/InStock";
 const breadcrumb = (name, path) => ({
   "@type": "BreadcrumbList",
   itemListElement: [
@@ -86,13 +91,14 @@ const breadcrumb = (name, path) => ({
   ]
 });
 // One offer per plan, each with its own billing unit, so per-report and per-month prices never mix.
-const offer = (name, value, unitText) => ({
-  "@type": "Offer", name, price: String(value), priceCurrency: "EUR", availability: preOrder, priceValidUntil: "2027-12-31",
+const offer = (name, value, unitText, availability = preOrder) => ({
+  "@type": "Offer", name, price: String(value), priceCurrency: "EUR", availability, priceValidUntil: "2027-12-31",
   priceSpecification: { "@type": "UnitPriceSpecification", price: String(value), priceCurrency: "EUR", unitText }
 });
+const amlAvailability = config.amlLaunched ? inStock : preOrder;
 const amlOffers = () => [
-  offer("finperiti AML Essentials", price.amlEssentials, "per legal entity, per month"),
-  offer("finperiti AML Professional", price.amlProfessional, "per legal entity, per month")
+  offer("finperiti AML Essentials", price.amlEssentials, "per legal entity, per month", amlAvailability),
+  offer("finperiti AML Professional", price.amlProfessional, "per legal entity, per month", amlAvailability)
 ];
 const iqOffers = () => [
   offer("finperiti IQ Integrity", price.iqIntegrity, "per fund report"),
@@ -199,8 +205,18 @@ function include(html, depth = 0) {
     return include(partials[name].replace(/\n$/, ""), depth + 1);
   });
 }
+// {{#if flag}}…{{else}}…{{/if}} (else optional, no nesting). Tags alone on a line leave no blank line behind.
+function conditionals(text, vars, file) {
+  return text.replace(/(?:^[ \t]*)?\{\{#if (\w+)\}\}(?:\r?\n)?([\s\S]*?)\{\{\/if\}\}(\r?\n)?/gm, (_, k, body, eol = "") => {
+    if (!(k in vars)) throw new Error(`${file}: unknown flag {{#if ${k}}}`);
+    if (body.includes("{{#if")) throw new Error(`${file}: {{#if}} blocks can't be nested`);
+    const [yes, no = ""] = body.split(/\{\{else\}\}(?:\r?\n)?/);
+    const kept = vars[k] ? yes : no;
+    return /\n$/.test(kept) ? kept : kept + eol;
+  });
+}
 function fill(text, vars, file, keep = []) {
-  return text.replace(/\{\{(\w+)\}\}/g, (tag, k) => {
+  return conditionals(text, vars, file).replace(/\{\{(\w+)\}\}/g, (tag, k) => {
     if (keep.includes(k)) return tag;
     if (!(k in vars)) throw new Error(`${file}: unknown variable {{${k}}}`);
     return vars[k];
@@ -212,7 +228,7 @@ function render(file, raw, assetVars) {
   if (!m) throw new Error(`${file}: missing <!--meta {...} --> block`);
   const meta = JSON.parse(m[1]);
   for (const [k, v] of Object.entries(meta)) if (typeof v === "string") meta[k] = fill(v, baseVars, file); // e.g. prices in descriptions
-  const vars = { ...baseVars, ...assetVars, jsonld: "", ctaTitle: "", ctaLead: "", ctaButton: "Book a Demo", ...meta };
+  const vars = { ...baseVars, ...assetVars, jsonld: "", ctaTitle: "", ctaLead: "", ctaButton: "Book a Demo", ctaTry: "", ...meta };
   vars.path = meta.path === "/" ? "/" : meta.path;
 
   let html = fill(include(raw.slice(m[0].length)), vars, file, ["jsonld"]);
@@ -344,9 +360,11 @@ console.log(`  css   ${cssName} (${(css.length / 1024).toFixed(1)} KB, ${cssOrde
 /* ---------- Pages ---------- */
 // Sitemap <lastmod>: the date the page source last changed (its last git commit; file date outside git),
 // so the daily rebuild doesn't claim every page changed every day.
+// Pages with a launch switch also change when site.config.json does.
 async function lastModified(file) {
+  const sources = /\{\{#if amlLaunched\}\}/.test(await readFile(file, "utf8")) ? [file, join(root, "site.config.json")] : [file];
   try {
-    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", ...sources], { cwd: root, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
     if (date) return date;
   } catch { /* not a git checkout */ }
   return (await stat(file)).mtime.toISOString().slice(0, 10);
