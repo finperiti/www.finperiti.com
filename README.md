@@ -95,7 +95,7 @@ There are no secrets in this project. The Web3Forms access key is a public clien
 The current www.finperiti.com is served by **GitHub Pages**, so the simplest replacement is:
 
 1. **Repository:** in the repository that publishes www.finperiti.com, replace its contents with this project, or create a new repository.
-2. **Pages source:** under **Settings → Pages → Source**, choose **GitHub Actions**. The included workflow `.github/workflows/deploy-pages.yml` builds and publishes `dist/` on every push to `main` and once a day (so dated content such as `data-expires` links stays current). Each deploy also keeps the previous release's hashed CSS/JS, so pages visitors still have cached keep working.
+2. **Pages source:** under **Settings → Pages → Source**, choose **GitHub Actions**. The included workflow `.github/workflows/deploy-pages.yml` builds and publishes `dist/` on every push to `main`, which includes every merged pull request. It can also be started by hand from the **Actions** tab. Expired `data-expires` links are hidden in the browser by `main.js`, and the next deploy removes them from the HTML. Each deploy also keeps the previous release's hashed CSS/JS, so pages visitors still have cached keep working.
 3. **Custom domain:** keep the custom domain `www.finperiti.com`. `dist/CNAME` is included, so no DNS change is needed.
 4. **Check after deploying:**
    - `/`, `/about`, `/pricing`, `/contact`, `/privacy-policy` and `/terms-and-conditions` load.

@@ -359,7 +359,7 @@ console.log(`  css   ${cssName} (${(css.length / 1024).toFixed(1)} KB, ${cssOrde
 
 /* ---------- Pages ---------- */
 // Sitemap <lastmod>: the date the page source last changed (its last git commit; file date outside git),
-// so the daily rebuild doesn't claim every page changed every day.
+// so a deploy doesn't claim every page changed.
 // Pages with a launch switch also change when site.config.json does.
 async function lastModified(file) {
   const sources = /\{\{#if amlLaunched\}\}/.test(await readFile(file, "utf8")) ? [file, join(root, "site.config.json")] : [file];
