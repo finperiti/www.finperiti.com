@@ -366,6 +366,11 @@
 @media (max-width: 1080px) { .card-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .card-grid--4 { grid-template-columns: 1fr; } }
 .cta-row--pair { flex-wrap: wrap; gap: var(--sp-3); }
+/* Centred lines under a card grid (add to .section-lead) */
+.section-note { margin: var(--sp-10) auto 0; text-align: center; }
+.section-note strong { color: var(--fp-text); }
+/* Link inside running text: takes the text's colour, on light and dark sections */
+.text-link { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .check-list--ruled { margin-top: var(--sp-6); padding-top: var(--sp-6); border-top: 1px solid var(--fp-border); }
 
 /* Tags: product badges and scope labels */

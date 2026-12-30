@@ -18,8 +18,8 @@
   var eur = function (n) { return "€" + num(n); };
 
   var amlDesc = {
-    essentials: "The full finperiti AML platform, hosted and managed by us. Up and running in minutes, no IT team required.",
-    professional: "Everything in Essentials, with your document vault in your firm’s own Microsoft 365 tenant and Binarii Labs split-cloud storage."
+    essentials: "The full workflow, with automatic requests, reminders and screening. Your team reads the documents.",
+    professional: "Everything in Essentials, plus AI document reading, built-in e-signature, white label and priority support."
   };
 
   function pressed(name) { return root.querySelector('[data-seg="' + name + '"] [aria-pressed="true"]'); }
@@ -44,7 +44,7 @@
   }
 
   function calcAml() {
-    // finperiti AML: per entity; Groups (0) swaps the figures for a quote request
+    // finperiti AML: per entity; Enterprise (0) swaps the figures for a quote request
     var planBtn = pressed("aml-plan");
     var plan = value("aml-plan");
     aml.querySelectorAll("[data-priced]").forEach(function (el) { setHidden(el, !plan); });
@@ -109,7 +109,7 @@
       return [
         "Product: finperiti AML",
         "Plan: " + plan,
-        plan === "Groups" ? "Price: custom quote requested"
+        plan === "Enterprise" ? "Price: custom quote requested"
           : "Price per legal entity: " + text("#pc-aml-m") + " a month, " + text("#pc-aml-y") + " a year",
         "New clients onboarded per year: " + text("#pc-clients-out"),
         "Hours per manual onboarding today: " + text("#pc-hrs-out"),

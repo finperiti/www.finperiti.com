@@ -163,7 +163,7 @@
           </li>
           <li data-reveal>
             <span class="value-strip__icon" aria-hidden="true"><svg><use href="#i-scale"/></svg></span>
-            <div><h2 class="value-strip__title">Grow without switching</h2><p>Unlimited clients and users on every plan, with Groups pricing as you add entities.</p></div>
+            <div><h2 class="value-strip__title">Grow without switching</h2><p>Unlimited clients and users on every plan, with Enterprise pricing as you add entities.</p></div>
           </li>
         </ul>
       </div>
@@ -362,7 +362,7 @@
             <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-file-check"/></svg></span>
             <div>
               <h3 class="timeline__title"><span class="sr-only">Step 1: </span>Capture client information</h3>
-              <p>Collect relevant client information through guided onboarding and secure document submission.</p>
+              <p>Requirements are set for that client type and country. finperiti requests the documents and reminds the client until they arrive.</p>
             </div>
           </li>
           <li class="timeline__step" data-reveal>
@@ -370,7 +370,7 @@
             <span class="timeline__icon" aria-hidden="true"><svg><use href="#i-search"/></svg></span>
             <div>
               <h3 class="timeline__title"><span class="sr-only">Step 2: </span>Run compliance checks</h3>
-              <p>Perform KYC, KYB, sanctions, PEP and adverse media screening, manually or automated depending on your plan.</p>
+              <p>Identity, company, sanctions, PEP and adverse-media checks, with automated screening on every plan.</p>
             </div>
           </li>
           <li class="timeline__step" data-reveal>
@@ -411,7 +411,7 @@
             </li>
             <li data-reveal>
               <span class="security__icon" aria-hidden="true"><svg><use href="#i-globe"/></svg></span>
-              <div><h3>Data where you need it</h3><p>Essentials is hosted and managed by finperiti. On Professional, your document vault sits in your own Microsoft 365 tenant.</p></div>
+              <div><h3>Data where you need it</h3><p>Every client file, document and report is saved in a SharePoint site you choose, on every plan, unless you add Binarii Labs security.</p></div>
             </li>
             <li data-reveal>
               <span class="security__icon" aria-hidden="true"><svg><use href="#i-key"/></svg></span>
@@ -491,7 +491,7 @@
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-grid"/></svg></span>
               <h3 class="feature-card__title">Works with Microsoft 365</h3>
             </div>
-            <p>Sign in with the Microsoft 365 your firm already uses, no new logins and no IT setup, keeping your existing workflows intact.</p>
+            <p>finperiti AML runs with the Microsoft 365 your firm already uses, so there is nothing to install and no IT project.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-violet); --accent-bg:var(--fp-violet-bg)">
             <div class="feature-card__head">
@@ -519,14 +519,14 @@
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-lock"/></svg></span>
               <h3 class="feature-card__title">Secure Data, Your Choice of Home</h3>
             </div>
-            <p>Encrypted, tamper evident storage. On the Professional plan, your vault resides within your own Microsoft 365 tenant, using secure split cloud storage technology.</p>
+            <p>On every plan, your client files stay in your own Microsoft 365. Binarii Labs security is an optional extra on Professional and Enterprise.</p>
           </article>
           <article class="feature-card" data-reveal style="--accent:var(--fp-warn); --accent-bg:var(--fp-warn-bg)">
             <div class="feature-card__head">
               <span class="feature-card__icon" aria-hidden="true"><svg><use href="#i-bolt"/></svg></span>
-              <h3 class="feature-card__title">Instant ROI</h3>
+              <h3 class="feature-card__title">The chasing done for you</h3>
             </div>
-            <p>Automates up to 80% of manual tasks, reducing risk and simplifying audits for immediate efficiency gains.</p>
+            <p>finperiti asks clients for documents and reminds them until they arrive. On Professional it also reads them and sends back anything wrong. Your team makes the decisions.</p>
           </article>
         </div>
       </div>
@@ -594,31 +594,21 @@
         <header class="section-head section-head--center" data-reveal>
           <p class="eyebrow">Sign-up Plan &amp; Pricing</p>
           <h2 class="section-title" id="pricing-title">Simple, transparent pricing designed for SMEs</h2>
-          <p class="section-lead">No setup fees, no fees per user, and no lock-in</p>
+          <p class="section-lead">Priced per legal entity, per month. No set-up fees and no per-user fees. Checks are charged per check, at near cost. AI document reading, on Professional and Enterprise, is charged as you use it. Prices exclude VAT.</p>
         </header>
-        <article class="price-card price-card--featured price-card--single" data-reveal aria-labelledby="plan-essentials">
-          <span class="price-card__flag" id="plan-essentials">finperiti AML &middot; Essentials</span>
-          <p class="price-card__price">
-            <span class="amount">&euro;{{priceAmlEssentials}}</span><span class="per">per entity per month</span>
-          </p>
-          <p class="price-card__desc">No set-up fee. The full finperiti AML platform, hosted by us, with unlimited clients and users. Professional (&euro;{{priceAmlProfessional}}) keeps your vault in your own Microsoft 365 tenant.</p>
-          <ul class="check-list check-list--2col check-list--ruled">
-            <li>AML client onboarding</li>
-            <li>KYC verification workflows</li>
-            <li>Automated risk ratings</li>
-            <li>Audit trails &amp; reporting</li>
-            <li>Microsoft 365 integration</li>
-          </ul>
-          <div class="price-card__actions">
-            <a class="btn btn--primary btn--block" href="/contact">Get Started Today</a>
-            <a class="btn btn--outline btn--block" href="/aml#plans">See our other AML packages</a>
-          </div>
-          <!-- <div class="partners">
-            <span class="partners__label">Powered by</span>
-            <img src="/assets/img/partners/veriff.svg" alt="Veriff" width="79" height="18" loading="lazy" />
-            <img src="/assets/img/partners/binarii.svg" alt="Binarii Labs" width="87" height="22" loading="lazy" />
-          </div> -->
-        </article>
+{{> aml-plans}}
+        <div class="section-lead section-note" data-reveal>
+{{> binarii-note}}
+        </div>
+        <div class="cta-row cta-row--pair" data-reveal>
+          <a class="btn btn--primary btn--lg" href="/contact">Get Started Today</a>
+          <a class="btn btn--outline btn--lg" href="/aml#plans">See AML pricing</a>
+        </div>
+        <!-- <div class="partners">
+          <span class="partners__label">Powered by</span>
+          <img src="/assets/img/partners/veriff.svg" alt="Veriff" width="79" height="18" loading="lazy" />
+          <img src="/assets/img/partners/binarii.svg" alt="Binarii Labs" width="87" height="22" loading="lazy" />
+        </div> -->
       </div>
     </section>
 

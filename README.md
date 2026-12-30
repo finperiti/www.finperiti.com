@@ -64,6 +64,8 @@ All colours, type sizes, spacing, radii, shadows and motion values live in `src/
 ### Editing content
 
 - **Prices:** change them once in `site.config.json` → `prices`.
+- **AML launch:** set `"amlLaunched": true` in `site.config.json`. On `/aml` this switches the hero line to "Live now", adds the "Try it on sample files" buttons (hero and closing call to action) and changes the offers from PreOrder to InStock. To see it before then, build with `AML_LAUNCHED=true`. In pages, use `{{#if amlLaunched}}…{{else}}…{{/if}}`.
+- **AML plans:** the three plan cards on `/aml` and the home page come from `src/partials/aml-plans.html`. The calculator's plan descriptions are also in `pricing.js` (`amlDesc`).
 - **Time-limited links:** add `data-expires="YYYY-MM-DD"` to a link (e.g. an event invitation); it disappears from that date, at build time and in the browser.
 - **CSS:** edit the files in `src/public/assets/css/`; the build combines them in the order listed in `cssOrder` (scripts/build.mjs).
 
@@ -77,6 +79,8 @@ All colours, type sizes, spacing, radii, shadows and motion values live in `src/
 |---|---|---|---|
 | `siteUrl` | `SITE_URL` | `https://www.finperiti.com` | canonical, Open Graph, sitemap, robots |
 | `appUrl` | `APP_URL` | `https://kind-river-07dda5b03.6.azurestaticapps.net` | footer "Sign in" link (`/signup`) |
+| `tryUrl` | `TRY_URL` | `https://try.finperiti.com` | "Try it on sample files" buttons, once AML has launched |
+| `amlLaunched` | `AML_LAUNCHED` | `false` | AML launch switch (see Editing content) |
 | `formEndpoint` | `FORM_ENDPOINT` | `https://api.web3forms.com/submit` | contact form |
 | `formAccessKey` | `FORM_ACCESS_KEY` | key copied from the live contact page | contact form (Web3Forms public key) |
 | `robots` | `ROBOTS` | `index, follow` | meta robots (set `noindex, nofollow` for staging) |
