@@ -302,7 +302,8 @@
 .legal__aside ul a:hover { color: var(--fp-petrol); }
 .legal__aside ul a.is-active { color: var(--fp-petrol); border-left-color: var(--fp-jewel); }
 .legal__aside .link-arrow { font-size: var(--fp-fs-sm); }
-.prose { max-width: 74ch; color: var(--fp-text-2); font-size: 1rem; line-height: 1.75; }
+/* No ligatures in legal text: Manrope turns "(c)", as in "Art. 6(1)(c)", into a copyright sign */
+.prose { max-width: 74ch; color: var(--fp-text-2); font-size: 1rem; line-height: 1.75; font-variant-ligatures: none; }
 .prose > * + * { margin-top: 0.9em; }
 .prose h2 { margin-top: 2.2em; font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.5rem); line-height: 1.25; font-weight: 800; letter-spacing: -0.015em; color: var(--fp-text); }
 .prose h3 { margin-top: 1.6em; font-size: 1.0625rem; font-weight: 800; color: var(--fp-text); }
