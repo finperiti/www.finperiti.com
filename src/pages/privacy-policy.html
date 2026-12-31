@@ -16,9 +16,9 @@
 {{> page-hero-bg}}
       <div class="container">
         <div class="page-hero__copy">
-          <p class="eyebrow eyebrow--on-dark" data-reveal>Legal</p>
-          <h1 class="page-hero__title" id="legal-title" data-reveal>Privacy Policy</h1>
-          <p class="page-hero__meta" data-reveal><svg aria-hidden="true"><use href="#i-clock"/></svg>Last updated: {{legalUpdated}}</p>
+          <p class="eyebrow eyebrow--on-dark">Legal</p>
+          <h1 class="page-hero__title" id="legal-title">Privacy Policy</h1>
+          <p class="page-hero__meta"><svg aria-hidden="true"><use href="#i-clock"/></svg>Last updated: {{privacyUpdated}}</p>
         </div>
       </div>
     </section>
@@ -33,7 +33,7 @@
           </ul>
           <a class="link-arrow" href="mailto:privacy@finperiti.com">privacy@finperiti.com <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </aside>
-        <article class="prose" data-reveal>
+        <article class="prose">
             <p class="prose__intro">This notice explains how finperiti Limited (&ldquo;finperiti&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) collects and uses personal data when you visit finperiti.com, contact us, ask about our products, or sign up for or use finperiti AML or finperiti IQ, including their test sites. It is written to meet our obligations under the EU General Data Protection Regulation (GDPR), the Irish Data Protection Acts 1988 to 2018 and, for people in the UK, the UK GDPR.</p>
 
             <h2>1. Who we are</h2>
@@ -46,7 +46,7 @@
             <h3>finperiti AML</h3>
             <p>Firms use finperiti AML to check their own clients. The data can include names, addresses, dates of birth, identity documents, ownership details and the results of sanctions, politically exposed person (PEP) and adverse media checks.</p>
             <ul>
-              <li><strong>Where client files are kept.</strong> On every plan, client files, documents and reports stay in the customer&rsquo;s own Microsoft 365, in a SharePoint site the customer chooses, unless the customer adds the optional storage protection described below. We do not host them. Our software processes the data while it works, for example when it runs a check or prepares a risk score.</li>
+              <li><strong>Where client files are kept.</strong> On every plan, client files, documents and reports stay in the customer&rsquo;s own Microsoft 365, in a SharePoint site the customer chooses, unless the customer adds the optional storage protection described below. We do not host them. The case records our software creates, such as check results, risk ratings and the audit trail, are stored by us on Microsoft Azure in the EU.</li>
               <li><strong>Who carries out the checks.</strong> Identity, screening and company registry checks are run through specialist providers, who receive only the data needed for the check.</li>
               <li><strong>AI.</strong> The software drafts an advisory risk score. On the Professional and Enterprise plans, AI also reads the documents a client sends. An analyst at the firm confirms or overrides the score, unless the firm&rsquo;s own rules approve clean low-risk cases automatically. The firm is responsible for every decision.</li>
               <li><strong>Optional extra security.</strong> On the Professional and Enterprise plans, a firm can choose to add storage protection from Binarii Labs Limited, an Irish company. Its software encrypts each file, splits it into fragments and spreads them across several storage locations that the firm owns and controls, which can include storage outside its Microsoft 365. Binarii Labs keeps no copy of the files or fragments.</li>
@@ -116,6 +116,8 @@
               <li>GitHub, Inc. (United States), which hosts our website</li>
               <li>Web3Forms, run by Web3Creative (India), which delivers contact form and calculator submissions to our inbox</li>
               <li>Microsoft Ireland Operations Ltd, which provides our email and business software and the sign-in service for our products</li>
+              <li>Google (Gmail), which we use as a backup for sending email</li>
+              <li>Cloudflare, which manages our web address records</li>
               <li>The cloud hosting providers that run our products</li>
               <li>Binarii Labs Limited (Ireland), if your firm adds its optional storage protection, which receives users&rsquo; names, business email addresses and account identifiers to set up and support their access</li>
               <li>Our payment and accounting providers, if your firm buys from us</li>

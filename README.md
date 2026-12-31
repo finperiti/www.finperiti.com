@@ -84,7 +84,8 @@ All colours, type sizes, spacing, radii, shadows and motion values live in `src/
 | `formEndpoint` | `FORM_ENDPOINT` | `https://api.web3forms.com/submit` | contact form |
 | `formAccessKey` | `FORM_ACCESS_KEY` | key copied from the live contact page | contact form (Web3Forms public key) |
 | `robots` | `ROBOTS` | `index, follow` | meta robots (set `noindex, nofollow` for staging) |
-| `legalUpdated` | – | `30 December 2026` | "Last updated" date on the privacy notice and terms |
+| `privacyUpdated` | – | `31 December 2026` | "Last updated" date on the privacy policy; change it whenever that text changes |
+| `termsUpdated` | – | `30 December 2026` | "Last updated" date on the terms and conditions; change it whenever that text changes |
 | `prices.*` | – | AML 199 / 399, IQ 99 / 119 / 169 | every price on the site, the calculator and the structured data (`{{priceAmlEssentials}}` etc. in pages) |
 | `calculator.*` | – | 80% automated, 7.5-hour day, 40 clients / 15 h / 5 funds | pricing calculator assumptions and default slider values (shown without JavaScript too) |
 
